@@ -1,0 +1,29 @@
+Goal
+Build a pipeline that takes an image of a document, extracts text using both traditional OCR and VLM-based OCR, then summarizes the content. Compare the two approaches.
+Steps
+
+1. Find or create 3 document images: a printed invoice, a handwritten note, and a newspaper clipping
+2. Extract text using Tesseract (traditional OCR):
+   * Install: `apt install tesseract-ocr` and `pip install pytesseract Pillow`
+   * Preprocess images (grayscale, threshold, deskew)
+   * Run OCR and record the raw output
+3. Extract text using a VLM (GPT-4o or LLaVA):
+   * Send the image with prompt: "Read all text in this image exactly as written"
+   * Record the output
+4. Compare the two extraction results:
+   * Which approach made fewer errors?
+   * Which approach handled handwriting better?
+   * Which approach was faster?
+5. Feed both extraction results into an LLM for summarization:
+   * "Summarize the key information from this document in 3 bullet points"
+6. Compare the summaries — does OCR quality affect the summary quality?
+Expected Observations
+
+* Tesseract will be accurate on printed text but fail on handwriting
+* VLM will handle handwriting but may hallucinate or miss small text
+* Summaries from poor OCR will miss or distort key information
+* The combination of OCR + LLM summarization is a powerful pattern
+
+Deliverable
+A Python script that takes an image path, runs both OCR methods, and produces a summary with a comparison note.
+

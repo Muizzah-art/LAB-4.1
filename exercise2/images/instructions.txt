@@ -1,0 +1,16 @@
+
+
+
+
+OCR Quality Test:
+ Take a screenshot of a webpage, a photo of a receipt, and a scanned form. 
+ Run Tesseract on all three. For each, count: total words in ground truth, correctly extracted words, wrongly extracted words, missed words. 
+ Calculate Word Error Rate (WER) = (substitutions + deletions + insertions) / total words.
+
+
+
+VLM Hallucination Audit: 
+Give a VLM a blank white image and ask "Describe this image in detail." 
+Then give it an image with a single object and ask it to count the objects. 
+Document any hallucinations you observe.
+
